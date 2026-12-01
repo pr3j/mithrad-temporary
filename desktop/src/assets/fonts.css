@@ -1,0 +1,37 @@
+/*
+ * Mithrad, bundled typefaces (no external CDN)
+ *
+ * We use the system-ui font stack as the primary fallback, which means
+ * these declarations only take effect when the fonts are actually present
+ * in the app bundle (added via npm packages below).
+ *
+ * To add the real font files:
+ * npm install @fontsource/inter @fontsource/jetbrains-mono
+ * Then replace this file with the imports from those packages:
+ * @import "@fontsource/inter/latin.css";
+ * @import "@fontsource/jetbrains-mono/latin.css";
+ *
+ * Until then, the app gracefully falls back to the system-ui sans-serif
+ * and the OS monospace font, both look perfectly fine.
+ */
+
+:root {
+  --font-sans:
+    "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono:
+    "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", "Menlo",
+    monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+code,
+pre,
+.font-mono,
+input[type="password"],
+input[type="text"].mono {
+  font-family: var(--font-mono);
+}

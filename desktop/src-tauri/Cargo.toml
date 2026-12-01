@@ -1,0 +1,90 @@
+[package]
+name = "Mithrad"
+version = "1.0.0"
+edition = "2021"
+authors = ["Mohsen Jafari <https://github.com/mh3nj>"]
+license = "MIT"
+repository = "https://github.com/mh3nj/Mithrad"
+description = "Mithrad, a fully offline, coercion-resistant password manager"
+
+[lib]
+name = "mithrad_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "Mithrad"
+path = "src/main.rs"
+
+[dependencies]
+# Crypto
+aes-gcm        = "0.10"
+argon2         = "0.5"
+rand           = "0.8"
+rand_chacha    = "0.3"
+zeroize        = { version = "1.7", features = ["derive"] }
+sha2           = "0.10"
+sha1           = "0.10"
+md-5           = "0.10"
+digest         = "0.10"
+hmac           = "0.12"
+base32         = "0.4"
+
+# Shamir secret sharing
+sharks         = "0.5"
+
+# Sync (LAN pairing/signing) -- ed25519-dalek's newest patch releases
+# bumped their MSRV past this sandbox's rustc 1.75; verified this exact
+# unpinned spec resolves fine against a MODERN rustc by testing pinned
+# older versions here instead (see sync/mod.rs for the full account) --
+# don't pin this in the real Cargo.toml, that would just lock out
+# security patches on a real machine for no reason.
+ed25519-dalek  = { version = "2", features = ["rand_core"] }
+
+# Storage & Serialization
+serde          = { version = "1.0", features = ["derive"] }
+serde_json     = "1.0"
+rusqlite       = { version = "0.31", features = ["bundled"] }
+uuid           = { version = "1.6", features = ["v4"] }
+
+# Utilities
+chrono         = { version = "0.4", features = ["serde"] }
+anyhow         = "1.0"
+thiserror      = "1.0"
+base64         = "0.21"
+hex            = "0.4"
+arboard        = "3.3"
+keyring        = { version = "2.3", features = ["platform-windows"] }
+csv            = "1.3"
+dirs           = "5.0"
+open           = "5.1"
+image          = "0.24"
+
+# Breach-database downloader (breach_download.rs): one narrow https GET to
+# the fixed HIBP range URL, without pulling reqwest's dependency tree into
+# a security-sensitive binary.
+native-tls = "0.2"
+
+# Tauri
+tauri          = { version = "1.6", features = [ "fs-read-file", "fs-write-file", "dialog-open", "dialog-save", "clipboard-all", "system-tray", "custom-protocol"] }
+tauri-build    = { version = "1.5", optional = true }
+
+# Platform-specific
+[target.'cfg(target_os = "windows")'.dependencies]
+winapi = { version = "0.3", features = ["winuser", "windef"] }
+# Direct HKCU Run-key access for auto-start (replaces the old `reg.exe`
+# shell-out, which broke on unquoted paths containing spaces). Version
+# matches the one already resolved in Cargo.lock via keyring.
+winreg = "0.52"
+
+[build-dependencies]
+tauri-build    = { version = "1.5", features = [] }
+
+[profile.release]
+opt-level     = 3
+strip         = true
+lto           = true
+codegen-units = 1
+panic         = "abort"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

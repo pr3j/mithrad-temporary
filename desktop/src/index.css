@@ -1,0 +1,285 @@
+@import "./assets/fonts.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Bundled typefaces, no external CDN */
+
+/* ── Built-in themes ──────────────────────────────────────────────────────────
+ All semantic colours are CSS variables. The custom theme editor writes to
+ these on :root to override them at runtime, no Tailwind rebuild needed.
+ Built-in themes are defined here; custom themes are injected by the editor
+ via a <style id="mithrad-custom-theme"> tag.
+ ─────────────────────────────────────────────────────────────────────────── */
+
+/* Light theme (default) */
+:root {
+  --vault-bg: #f8f9fa;
+  --vault-surface: #ffffff;
+  --vault-card: #f1f3f5;
+  --vault-border: #e9ecef;
+  --vault-text: #212529;
+  --vault-muted: #6c757d;
+  --vault-accent: #a07830;
+  --vault-accent2: #7a5820;
+  --vault-danger: #dc3545;
+  --vault-warn: #e67e00;
+  --vault-ok: #00a878;
+  --vault-low: #2db86c;
+  --vault-mid: #d4a800;
+  --vault-high: #e04040;
+  --vault-accent-contrast: #ffffff;
+  --gradient-start: #6a0dad;
+  --gradient-end: #d1005d;
+  --font-size-base: 14px;
+}
+
+/* Dark theme */
+.dark {
+  --vault-bg: #0a0a0a;
+  --vault-surface: #121212;
+  --vault-card: #1c1c1c;
+  --vault-border: #2a2a2a;
+  --vault-text: #f5f0e6;
+  --vault-muted: #9a8c6f;
+  --vault-accent: #d4b26a;
+  --vault-accent2: #8b6a2f;
+  --vault-danger: #ff4444;
+  --vault-warn: #ff9900;
+  --vault-ok: #00c896;
+  --vault-low: #4ade80;
+  --vault-mid: #facc15;
+  --vault-high: #f87171;
+  --vault-accent-contrast: #141210;
+  --gradient-start: #8b6a2f;
+  --gradient-end: #d4b26a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-size-base, 14px);
+}
+
+body {
+  margin: 0;
+  background: var(--vault-bg);
+  color: var(--vault-text);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+html[dir="rtl"] body {
+  font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+}
+
+/* Text drawn on top of the accent fill, picked per theme for contrast. */
+.text-on-accent {
+  color: var(--vault-accent-contrast, #ffffff);
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--vault-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--vault-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vault-muted);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--vault-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in {
+  animation: fadeIn 0.18s ease-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+.bg-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--vault-accent2) 0%,
+    var(--vault-accent) 100%
+  );
+}
+
+/* ── Markdown notes preview ──────────────────────────────────────────────── */
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+  font-weight: 600;
+  color: var(--vault-text);
+  margin-top: 0.75em;
+  margin-bottom: 0.35em;
+  line-height: 1.3;
+}
+.markdown-preview h1 {
+  font-size: 1.25rem;
+}
+.markdown-preview h2 {
+  font-size: 1.125rem;
+}
+.markdown-preview h3 {
+  font-size: 1rem;
+}
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+  font-size: 0.875rem;
+}
+.markdown-preview p {
+  margin-bottom: 0.5em;
+}
+.markdown-preview p:last-child {
+  margin-bottom: 0;
+}
+.markdown-preview strong {
+  font-weight: 600;
+  color: var(--vault-text);
+}
+.markdown-preview em {
+  font-style: italic;
+}
+.markdown-preview del {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+.markdown-preview ul,
+.markdown-preview ol {
+  margin: 0.4em 0 0.6em 1.3em;
+}
+.markdown-preview ul {
+  list-style: disc;
+}
+.markdown-preview ol {
+  list-style: decimal;
+}
+.markdown-preview li {
+  margin-bottom: 0.2em;
+}
+.markdown-preview li > ul,
+.markdown-preview li > ol {
+  margin-top: 0.2em;
+  margin-bottom: 0;
+}
+.markdown-preview li:has(input[type="checkbox"]) {
+  list-style: none;
+  margin-left: -1.3em;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4em;
+}
+.markdown-preview input[type="checkbox"] {
+  margin-top: 0.3em;
+  accent-color: var(--vault-accent);
+  cursor: default;
+}
+.markdown-preview blockquote {
+  border-left: 3px solid var(--vault-accent);
+  padding-left: 0.75em;
+  margin: 0.5em 0;
+  color: var(--vault-muted);
+  font-style: italic;
+}
+.markdown-preview code {
+  background: var(--vault-border);
+  color: var(--vault-accent);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-family: var(--font-mono, monospace);
+}
+.markdown-preview pre {
+  background: var(--vault-bg);
+  border: 1px solid var(--vault-border);
+  border-radius: 8px;
+  padding: 0.6em 0.8em;
+  overflow-x: auto;
+  margin: 0.5em 0;
+}
+.markdown-preview pre code {
+  background: none;
+  padding: 0;
+  color: var(--vault-text);
+}
+.markdown-preview hr {
+  border: none;
+  border-top: 1px solid var(--vault-border);
+  margin: 0.75em 0;
+}
+.markdown-preview a {
+  color: var(--vault-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.markdown-preview img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 0.4em 0;
+}
+.markdown-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.5em 0;
+  font-size: 0.85em;
+}
+.markdown-preview th,
+.markdown-preview td {
+  border: 1px solid var(--vault-border);
+  padding: 0.3em 0.6em;
+  text-align: start;
+}
+.markdown-preview th {
+  background: var(--vault-card);
+  font-weight: 600;
+}
